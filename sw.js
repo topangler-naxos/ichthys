@@ -1,4 +1,4 @@
-const CACHE='fishing-shell-v95';
+const CACHE='fishing-shell-v96';
 const root=new URL('./',self.location.href).href;
 const assets=['./','./weather-history.js','./voice-edit-75.js','./sand-theme.js','./sand-pages-65.js','./sand-theme.css','./sand-layout-64.css','./sand-stats-66.css','./sea-theme.css','./sea-theme.js','./worth.js','./sea.svg','./sea-home.svg','./sand-paper.svg','./sand-chart.svg','./sand-reference.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png','./ichthys-transparent.webp','./nautical-background.png'].map(p=>new URL(p,root).href);
 self.addEventListener('install',event=>{
@@ -25,5 +25,9 @@ self.addEventListener('fetch',event=>{
   })());return;
  }
  let asset=assets.find(a=>a!==root&&new URL(a).pathname===url.pathname);
- if(asset)event.respondWith((async()=>{let cache=await caches.open(CACHE);return await cache.match(asset)||fetch(request)})());
+ if(asset)event.respondWith((async()=>{
+  let cache=await caches.open(CACHE);
+  if(/\.(js|css)$/.test(url.pathname))try{let r=await fetch(request,{cache:'no-cache'});if(r.ok){await cache.put(asset,r.clone());return r}}catch{}
+  return await cache.match(asset)||fetch(request);
+ })());
 });

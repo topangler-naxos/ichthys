@@ -77,21 +77,37 @@
   if(state==='error')el.insertAdjacentHTML('afterbegin','<section><p role="status">Δεν ήταν δυνατή η ανάγνωση του OneDrive. '+(data?'Εμφανίζονται διαθέσιμα τοπικά στοιχεία.':'Συνδέσου για να εμφανιστούν τα στοιχεία.')+'</p><button type="button" data-sand-connect>Σύνδεση Microsoft</button></section>');
  }
  window.sandStatsMarkup=()=>'<div class="sandPageHeading"><h1>Στατιστικά</h1></div><div id="sandStatsContent"></div>';
- window.sandLoadStats=async()=>{
-  let id=++request;state='loading';paint();
+ // Φορτώνουν μία φορά και μένουν. Ξανακατεβαίνει το Excel μόνο αν άλλαξε στο OneDrive.
+ let tag='',running=null;
+ async function fetchStats(force){
+  // Ό,τι διάβασε η εφαρμογή στο άνοιγμα δείχνεται αμέσως.
+  const cached=window.fishingCachedBook?.();
+  if(!force&&!data&&cached?.trips?.length){data=cached.trips;tag=cached.cloudTag||'';source='Στοιχεία από το Excel στο OneDrive';state='ready'}
+  let id=++request;if(!data)state='loading';paint();
   try{
    const access=await window.sandApp.getToken();if(!access)throw Error('login');
    const root='https://graph.microsoft.com/v1.0/me/drive',name='Ημερολόγιο Αλιείας ΙΧΘΥΣ.xlsm';
    const get=async u=>{let r=await fetch(u,{headers:{Authorization:'Bearer '+access},cache:'no-store'});if(!r.ok)throw Error('OneDrive');return r};
    let meta=await(await get(root+'/root:/'+encodeURIComponent(name))).json();
-   let blob=await(await get(root+'/items/'+encodeURIComponent(meta.id)+'/content')).arrayBuffer();
-   let book=await window.fishingReadCloudBook(new File([blob],'current.xlsm'));
-   if(id!==request)return;data=book.trips;source='Στοιχεία από το Excel στο OneDrive';state='ready';
+   if(!force&&tag&&tag===meta.eTag&&state==='ready')return;
+   // Αν η εφαρμογή έχει ήδη διαβάσει αυτή την έκδοση του Excel, δεν ξανακατεβαίνει.
+   let book=window.fishingCachedBook?.();
+   if(force||!book||book.cloudTag!==meta.eTag){
+    let blob=await(await get(root+'/items/'+encodeURIComponent(meta.id)+'/content')).arrayBuffer();
+    book=await window.fishingReadCloudBook(new File([blob],'current.xlsm'));
+   }
+   if(id!==request)return;data=book.trips;tag=meta.eTag;source='Στοιχεία από το Excel στο OneDrive';state='ready';
   }catch{
-   if(id!==request)return;let local=window.sandApp.getTrips().filter(t=>!t.excelSource);
-   data=local.length?local:null;source=local.length?'Τοπικές εγγραφές · χωρίς επιβεβαίωση OneDrive':'';state='error';
+   if(id!==request)return;
+   if(!tag){let local=window.sandApp.getTrips().filter(t=>!t.excelSource);data=local.length?local:null;source=local.length?'Τοπικές εγγραφές · χωρίς επιβεβαίωση OneDrive':''}
+   state='error';
   }
   paint();
+ }
+ window.sandLoadStats=force=>{
+  paint();
+  if(force===true)return running=fetchStats(true).finally(()=>running=null);
+  return running||(running=fetchStats(false).finally(()=>running=null));
  };
  window.sandWizardSummary=(t,mode)=>{
   if(!t||!['common','catch','expenses'].includes(mode))return '';
@@ -127,7 +143,7 @@
   if(b.dataset.sandPage){window.sandApp.go(b.dataset.sandPage);return}
   if(b.dataset.statsPeriod){openPeriodPicker(b.dataset.statsPeriod);return}
   if(b.dataset.statsShift){let delta=Number(b.dataset.statsShift)*(period==='year'?12:period==='quarter'?3:1);let d=new Date(year,month+delta,1);year=d.getFullYear();month=d.getMonth();paint();return}
-  if(b.hasAttribute('data-stats-refresh')){window.sandLoadStats();return}
+  if(b.hasAttribute('data-stats-refresh')){data=null;tag='';window.sandLoadStats(true);return}
   if(b.hasAttribute('data-sand-connect')){b.disabled=true;try{await window.sandApp.connect();if(document.querySelector('#sandStatsContent'))await window.sandLoadStats();else window.fishingCheckHealth?.(true)}catch(err){alert('Η σύνδεση Microsoft δεν ολοκληρώθηκε.')}finally{b.disabled=false}}
  });
 })();
