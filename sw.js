@@ -1,4 +1,4 @@
-const CACHE='fishing-shell-v90';
+const CACHE='fishing-shell-v91';
 const root=new URL('./',self.location.href).href;
 const assets=['./','./weather-history.js','./voice-edit-75.js','./sand-theme.js','./sand-pages-65.js','./sand-theme.css','./sand-layout-64.css','./sand-stats-66.css','./sea-theme.css','./sea-theme.js','./sea.svg','./sea-home.svg','./sand-paper.svg','./sand-chart.svg','./sand-reference.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png','./ichthys-transparent.webp','./nautical-background.png'].map(p=>new URL(p,root).href);
 self.addEventListener('install',event=>{
