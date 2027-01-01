@@ -272,6 +272,7 @@ function relative(text,now=new Date()){
  let offset;
  if(/^(?:τη(?:ν)?\s+)?σημερινη(?:\s+ημερομηνια)?$|^σημερα$/.test(s))offset=0;
  else if(/^(?:τη(?:ν)?\s+)?χ[θτ]εσινη(?:\s+ημερομηνια)?$|^χ[θτ]ες$/.test(s))offset=-1;
+ else if(/^προ ?χ[θτ]ε?ς$|^προχτεσ$|^προχθεσ$/.test(s))offset=-2;
  else return null;
  let d=new Date(now);d.setDate(d.getDate()+offset);return isoLocal(d);
 }
@@ -597,7 +598,7 @@ async function holdDisplay(extend=true){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screenUntil>Date.now())holdDisplay(false)});
 </script></head>
-<body><div id="releaseStamp" style="padding:6px 12px;text-align:center;color:#5d645b;background:#eee3cf;font:600 13px system-ui">ΙΧΘΥΣ · Έκδοση 74</div><div id="storageNotice" style="padding:8px;background:#dce9fa;text-align:center">Αποθήκευση στο cloud μέσω OneDrive.</div><main id="app"></main><script>/*! @azure/msal-browser v3.28.1 2025-01-14 */
+<body><div id="releaseStamp" style="padding:6px 12px;text-align:center;color:#5d645b;background:#eee3cf;font:600 13px system-ui">ΙΧΘΥΣ · Έκδοση 75</div><div id="storageNotice" style="padding:8px;background:#dce9fa;text-align:center">Αποθήκευση στο cloud μέσω OneDrive.</div><main id="app"></main><script>/*! @azure/msal-browser v3.28.1 2025-01-14 */
 "use strict";!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).msal={})}(this,(function(e){
 /*! @azure/msal-common v14.16.0 2025-01-14 */
 const t={LIBRARY_NAME:"MSAL.JS",SKU:"msal.js.common",CACHE_PREFIX:"msal",DEFAULT_AUTHORITY:"https://login.microsoftonline.com/common/",DEFAULT_AUTHORITY_HOST:"login.microsoftonline.com",DEFAULT_COMMON_TENANT:"common",ADFS:"adfs",DSTS:"dstsv2",AAD_INSTANCE_DISCOVERY_ENDPT:"https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=",CIAM_AUTH_URL:".ciamlogin.com",AAD_TENANT_DOMAIN_SUFFIX:".onmicrosoft.com",RESOURCE_DELIM:"|",NO_ACCOUNT:"NO_ACCOUNT",CLAIMS:"claims",CONSUMER_UTID:"9188040d-6c67-4c5b-b112-36a304b66dad",OPENID_SCOPE:"openid",PROFILE_SCOPE:"profile",OFFLINE_ACCESS_SCOPE:"offline_access",EMAIL_SCOPE:"email",CODE_RESPONSE_TYPE:"code",CODE_GRANT_TYPE:"authorization_code",RT_GRANT_TYPE:"refresh_token",FRAGMENT_RESPONSE_MODE:"fragment",S256_CODE_CHALLENGE_METHOD:"S256",URL_FORM_CONTENT_TYPE:"application/x-www-form-urlencoded;charset=utf-8",AUTHORIZATION_PENDING:"authorization_pending",NOT_DEFINED:"not_defined",EMPTY_STRING:"",NOT_APPLICABLE:"N/A",NOT_AVAILABLE:"Not Available",FORWARD_SLASH:"/",IMDS_ENDPOINT:"http://169.254.169.254/metadata/instance/compute/location",IMDS_VERSION:"2020-06-01",IMDS_TIMEOUT:2e3,AZURE_REGION_AUTO_DISCOVER_FLAG:"TryAutoDetect",REGIONAL_AUTH_PUBLIC_CLOUD_SUFFIX:"login.microsoft.com",KNOWN_PUBLIC_CLOUDS:["login.microsoftonline.com","login.windows.net","login.microsoft.com","sts.windows.net"],TOKEN_RESPONSE_TYPE:"token",ID_TOKEN_RESPONSE_TYPE:"id_token",SHR_NONCE_VALIDITY:240,INVALID_INSTANCE:"invalid_instance"},r=400,n=499,o=500,i=599,a=[t.OPENID_SCOPE,t.PROFILE_SCOPE,t.OFFLINE_ACCESS_SCOPE],s=[...a,t.EMAIL_SCOPE],c="Content-Type",l="Content-Length",d="Retry-After",h="X-AnchorMailbox",u="WWW-Authenticate",g="Authentication-Info",p="x-ms-request-id",m="x-ms-httpver",f="idtoken",C="client.info",y="adal.idtoken",v="error",T="error.description",I="active-account",w="active-account-filters",A="common",k="organizations",S="consumers",E="access_token",R="xms_cc",b={LOGIN:"login",SELECT_ACCOUNT:"select_account",CONSENT:"consent",NONE:"none",CREATE:"create",NO_SESSION:"no_session"},_={PLAIN:"plain",S256:"S256"},P={QUERY:"query",FRAGMENT:"fragment"},M={...P,FORM_POST:"form_post"},N="authorization_code",O="refresh_token",q="MSSTS",L="ADFS",U="Generic",H={CACHE_KEY_SEPARATOR:"-",CLIENT_INFO_SEPARATOR:"."},B={ID_TOKEN:"IdToken",ACCESS_TOKEN:"AccessToken",ACCESS_TOKEN_WITH_AUTH_SCHEME:"AccessToken_With_AuthScheme",REFRESH_TOKEN:"RefreshToken"},x="appmetadata",D="1",F="authority-metadata",K=86400,z="config",G="cache",$="network",Q="hardcoded_values",W={SCHEMA_VERSION:5,MAX_CUR_HEADER_BYTES:80,MAX_LAST_HEADER_BYTES:330,MAX_CACHED_ERRORS:50,CACHE_KEY:"server-telemetry",CATEGORY_SEPARATOR:"|",VALUE_SEPARATOR:",",OVERFLOW_TRUE:"1",OVERFLOW_FALSE:"0",UNKNOWN_ERROR:"unknown_error"},j={BEARER:"Bearer",POP:"pop",SSH:"ssh-cert"},V=60,Y=3600,J="throttling",X="retry-after, h429",Z="invalid_grant",ee="client_mismatch",te="username",re="password",ne=200,oe=400,ie="1",ae="3",se="4",ce="2",le="4",de="5",he="0",ue="1",ge="2",pe="3",me="4",fe={Jwt:"JWT",Jwk:"JWK",Pop:"pop"},Ce="unexpected_error",ye="post_request_failed";var ve=Object.freeze({__proto__:null,postRequestFailed:ye,unexpectedError:Ce});
@@ -740,6 +741,8 @@ function fillCatchFields(t,c,history,keys=['price','sale','technique','bait']){
  return c
 }
 window.fishingFillCatch=fillCatchFields;
+window.fishingCatchTechnique=()=>selected()?.technique||trip()?.catches.at(-2)?.technique||'';
+window.fishingSetCatch=values=>{const c=selected();Object.assign(c,values);fillCatchFields(trip(),c,trips);index=0;save();render();return {...c}};
 function fillActiveCatch(){
  if(mode==='catch'&&!catchEditing&&selected()&&hasCatchDetails(selected()))fillCatchFields(trip(),selected(),trips)
 }
@@ -1080,7 +1083,7 @@ function pendingCloudCard(){
 async function syncAll(){window.fishingSyncPending?.();if(syncText==='Για αποθήκευση στο cloud, πάτησε «Αποθήκευση στο OneDrive».')status('')}
 window.addEventListener('online',()=>syncAll());
 setInterval(()=>syncAll(),60000);
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js?v=74').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js?v=75').catch(()=>{});
 render();syncAll();window.fishingCheckHealth?.();
 
 
@@ -1099,16 +1102,33 @@ window.fishingMoonContext=()=>mode==="commonEdit"?trip()?.common:mode==="overrid
 window.fishingOfflineExport=()=>JSON.stringify(trips,null,2);</script><script>(()=>{
 const norm=s=>String(s??'').toLocaleLowerCase('el-GR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const nums={μηδεν:0,ενα:1,ενας:1,εναν:1,μια:1,δυο:2,τρεις:3,τρια:3,τεσσερα:4,τεσσερις:4,πεντε:5,εξι:6,εφτα:7,επτα:7,οχτω:8,οκτω:8,εννια:9,εννεα:9,δεκα:10,εντεκα:11,δωδεκα:12,δεκατρια:13,δεκατεσσερα:14,δεκαπεντε:15,δεκαεξι:16,δεκαεπτα:17,δεκαοκτω:18,δεκαοχτω:18,δεκαεννια:19,εικοσι:20,τριαντα:30,σαραντα:40,πενηντα:50};
+const more={εξηντα:60,εβδομηντα:70,ογδοντα:80,ενενηντα:90,εκατο:100,εκατον:100,διακοσια:200,τριακοσια:300,τετρακοσια:400,πεντακοσια:500,εξακοσια:600,εφτακοσια:700,επτακοσια:700,οχτακοσια:800,οκτακοσια:800,εννιακοσια:900,πρωτη:1,διακοσιοι:200,τριακοσιοι:300};
+Object.assign(nums,more);
+const halfWords={μισο:.5,μιση:.5,μισι:.5,εναμισι:1.5,ενναμισι:1.5,μιαμιση:1.5,μιαμισι:1.5,δυομισι:2.5,τρισημισι:3.5,τρεισημισι:3.5,τρεισιμισι:3.5,τρισιμισι:3.5,τεσσερισημισι:4.5,τεσσερσιμισι:4.5,τεσσεραμισι:4.5,πεντεμισι:5.5,εξιμισι:6.5,εφταμισι:7.5,επταμισι:7.5,οχτωμισι:8.5,οκτωμισι:8.5,εννιαμισι:9.5,εννεαμισι:9.5,δεκαμισι:10.5,εντεκαμισι:11.5,δωδεκαμισι:12.5};
+function words(p){
+ if(!p.length||!p.every(w=>Object.hasOwn(nums,w)))return NaN;
+ let total=0,last=1e9;
+ for(const w of p){const v=nums[w],room=last>=100?100:last>=20&&last%10===0?10:0;if(last!==1e9&&!(v<room))return NaN;total+=v;last=v}
+ return total;
+}
 function number(s){
  let a=norm(s).replace(/\s*(κιλα|κιλο|κιλων|ευρω|λιτρα|λιτρο|βαθμοι)\s*$/,'').replace(/[^\p{L}\d.,-]+/gu,' ').trim();
  if(/^-?\d+([.,]\d+)?$/.test(a))return Number(a.replace(',','.'));
  if(a in nums)return nums[a];
+ if(a in halfWords)return halfWords[a];
  let p=a.split(/\s+/),sep=p.findIndex(w=>w==='κομμα'||w==='τελεια');
  if(sep>0){let l=number(p.slice(0,sep).join(' ')),r=p.slice(sep+1).map(w=>nums[w]??w).join('');return Number(String(l)+'.'+r)}
- if(p.length===2&&nums[p[0]]>=20&&nums[p[1]]<10)return nums[p[0]]+nums[p[1]];
- return NaN;
+ return words(p);
+}
+function grams(a){
+ let m=a.match(/^(?:(.+?)\s*(?:κιλα|κιλο)\s*(?:και\s+)?)?(.+?)\s*(?:γραμμαρια|γραμμαριο|γρ\.?)$/);
+ if(m){const k=m[1]?number(m[1]):0,g=number(m[2]);return Number.isFinite(k)&&Number.isFinite(g)&&g<1000?Math.round(k*1000+g)/1000:NaN}
+ m=a.match(/^(.+?)\s*(?:κιλα|κιλο)\s*(?:και\s+)?(.+)$/);
+ if(m){const k=number(m[1]),g=number(m[2]);if(!Number.isFinite(k))return NaN;if(/^μισ[οηι]$/.test(m[2]))return k+.5;if(Number.isInteger(g)&&g>=100&&g<1000)return Math.round(k*1000+g)/1000;return NaN}
+ return null;
 }
 function decimal(s){
+ const g=grams(norm(s).replace(/[.!?;]+$/,''));if(g!==null&&!Number.isNaN(g))return g;
  let a=norm(s).replace(/\s*(?:κιλα|κιλο|κιλων|ευρω|λιτρα|λιτρο|βαθμους(?: κελσιου)?|βαθμοι(?: κελσιου)?|βαθμο|°c|celsius)\s*$/,'').trim()
   .replace(/\s+(?:ακομα|ακομη|κομα|υποδιαστολη|υποδιαιρεση|υποδιαιρεση με|κομμα με)\s+/g,' κομμα ');
  let sign=/^(?:μειον|μειονε|-)\s*/.test(a)?-1:1;
@@ -1127,6 +1147,9 @@ function decimal(s){
 }
 function strength(s){
  let a=norm(s).replace(/^ενταση\s+/,'').replace(/^απο\s+/,'').replace(/\s*(μποφορ|μποφωρ|μποφ|bft)\s*$/,'').trim();
+ const ari={δυαρι:'2',τριαρι:'3',τεσσαρι:'4',τεσσαρακι:'4',πενταρι:'5',εξαρι:'6',εφταρι:'7',επταρι:'7',οχταρι:'8',οκταρι:'8'};
+ a=a.replace(/\p{L}+/gu,w=>ari[w]||w).replace(/\s+με\s+/g,' εως ').replace(/^(\d)\s+(\d)$/,'$1 εως $2');
+ const two=a.split(/\s+/);if(two.length===2&&Number.isInteger(number(two[0]))&&number(two[1])===number(two[0])+1)a=two[0]+' εως '+two[1];
  a=a.replace(/\bαπνοιας?\b/g,'απνοια');
  let parts=a.split(/\s*(?:-|–|εως|μεχρι|παυλα)\s*/);
  if(parts.length>3||!parts.length)return null;
@@ -1138,10 +1161,12 @@ function strength(s){
  return values.join('-');
 }
 window.fishingNumberParse={decimal,strength};
+function halves(a){return a.replace(/\p{L}+μισ[ηι](?!\p{L})/gu,w=>{const v=halfWords[w];if(!v||v<1)return w;return Math.floor(v)+' και μιση'})}
 function time(s){
- let a=norm(s).replace(/[.!?;]+$/,'').replace(/^(ωρα|στις|η ωρα)\s+/,'')
+ let a=halves(norm(s)).replace(/[.!?;]+$/,'').replace(/^(ωρα|στις|η ωρα)\s+/,'')
   .replace(/\s*\+\s*|\s+συν\s+|&/g,' και ').trim();
  let meridiem=null;
+ if(/\s+το μεσημερι$/.test(a)){a=a.replace(/\s+το μεσημερι$/,'');if(/^[1-5](?!\d)|^(μια|δυο|τρεις|τεσσερις|πεντε)(?!\p{L})/u.test(a))meridiem='pm'}
  if(/\s+(το πρωι|πμ|π\.μ\.?)$/.test(a)){meridiem='am';a=a.replace(/\s+(το πρωι|πμ|π\.μ\.?)$/,'')}
  if(/\s+(το βραδυ|το απογευμα|μμ|μ\.μ\.?)$/.test(a)){meridiem='pm';a=a.replace(/\s+(το βραδυ|το απογευμα|μμ|μ\.μ\.?)$/,'')}
  a=a.replace(/\s+ακριβως$/,'');
@@ -1161,7 +1186,7 @@ function time(s){
  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
 }
 function completeTime(s){
- let a=norm(s).replace(/\s*\+\s*|\s+συν\s+|&/g,' και ').replace(/[.!?;]+$/,'').trim();
+ let a=halves(norm(s)).replace(/\s*\+\s*|\s+συν\s+|&/g,' και ').replace(/[.!?;]+$/,'').trim();
  return Boolean(time(a)&&(/[:.,]\d{2}/.test(a)||/\d{1,2}\s+\d{2}/.test(a)||/\s(και|παρα)\s+\S+/.test(a)||/\sακριβως$/.test(a)));
 }
 
@@ -1171,8 +1196,9 @@ function speechDate(raw){
   let offset=word==='περυσι'?-1:word==='του χρονου'?1:0;
   return (/^\d{1,2}\s*[\/.-]\s*\d{1,2}$/.test(a.slice(0,-word.length).trim())?'/':' ')+(new Date().getFullYear()+offset);
  });
- if(/^(?:\d{1,2})\s*[\/.-]\s*(?:\d{1,2})$/.test(a))a+='/'+new Date().getFullYear();
+ let bare=a.match(/^(\d{1,2})\s*[\/.-]\s*(\d{1,2})$/);if(bare)a+='/'+new Date().getFullYear();
  let rel=window.fishingRelativeDate?.(a);if(rel)return rel;
+ const notFuture=v=>{if(!v)return v;const limit=new Date();limit.setDate(limit.getDate()+1);return new Date(v+'T00:00:00')>limit?(Number(v.slice(0,4))-1)+v.slice(4):v};
  const months={ιανουαριου:1,φεβρουαριου:2,μαρτιου:3,απριλιου:4,μαιου:5,ιουνιου:6,ιουλιου:7,αυγουστου:8,σεπτεμβριου:9,οκτωβριου:10,νοεμβριου:11,δεκεμβριου:12};
  function small(s){
   if(/^\d+$/.test(s))return +s;
@@ -1199,7 +1225,7 @@ function speechDate(raw){
  if(iso||d){y=+(iso?iso[1]:d[3]);m=+(iso?iso[2]:d[2]);day=+(iso?iso[3]:d[1])}
  else{
   let words=a.split(/\s+/),mi=words.findIndex(w=>Object.hasOwn(months,w));
-  if(mi>=1){day=small(words.slice(0,mi).join(' '));m=months[words[mi]];let ys=words.slice(mi+1).join(' ');y=year(ys)}
+  if(mi>=1){day=small(words.slice(0,mi).join(' '));m=months[words[mi]];let ys=words.slice(mi+1).join(' ');if(ys)y=year(ys);else{y=new Date().getFullYear();bare=true}}
   else{
    let yi=words.findIndex((w,i)=>i>=2&&(/^(19|20)\d{2}$/.test(w)||w==='δυο'||w==='2'));
    if(yi<2)return null;
@@ -1211,12 +1237,15 @@ function speechDate(raw){
  if(!Number.isInteger(y)||y<1900||y>2100||!Number.isInteger(m)||!Number.isInteger(day))return null;
  let check=new Date(y,m-1,day);
  if(check.getFullYear()!==y||check.getMonth()!==m-1||check.getDate()!==day)return null;
- return y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+ const out=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+ return bare?notFuture(out):out;
 }
 function windDirection(raw){
  let written=String(raw).trim().toLocaleUpperCase('el-GR').replace(/\s/g,'');
  if(/^(?:[ΒΝΑΔ]{1,2})(?:-[ΒΝΑΔ]{1,2})+$/.test(written))return written;
  let s=norm(raw).replace(/[^α-ωa-z0-9]/g,'');
+ const names={λεβαντες:'Α',απηλιωτης:'Α',πουνεντες:'Δ',ζεφυρος:'Δ',βοριας:'Β',τραμουντανα:'Β',νοτιας:'Ν',οστρια:'Ν',μαιστρος:'ΒΔ',μαιστραλι:'ΒΔ',γραιγος:'ΒΑ',γρεγος:'ΒΑ',σοροκος:'ΝΑ',σιροκος:'ΝΑ',γαρμπης:'ΝΔ',λιβας:'ΝΔ',μεταβλητοι:'ΜΕΤΑΒΛΗΤΟΙ',μεταβλητος:'ΜΕΤΑΒΛΗΤΟΙ'};
+ if(names[s])return names[s];
  const aliases=[
   ['ΒΑ',['βορειοανατολ','βορειανατολ','βητααλφα','βιτααλφα','βα','βa']],
   ['ΒΔ',['βορειοδυτ','βορειοδυτικ','βορειοδυτικ','βηταδελτα','βιταδελτα','βδ']],
@@ -1284,28 +1313,48 @@ function playPrompt(field){
   window.speechSynthesis.speak(u);
  }catch{note('Δεν είναι διαθέσιμη η εκφώνηση.')}
 }
-function prompt(){
+let sayNext=null,sayPrefix='',fails=0,audio=null;
+function wakeAudio(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume?.()}catch{}}
+function beep(){try{if(!audio)return;const o=audio.createOscillator(),v=audio.createGain();o.frequency.value=880;v.gain.value=.15;o.connect(v);v.connect(audio.destination);o.start();o.stop(audio.currentTime+.12)}catch{}}
+function speak(text,done){
+ let finished=false,watch=null;const end=()=>{if(finished)return;finished=true;clearTimeout(watch);done?.()};
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){end();return}
+ try{window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='el-GR';
+  let v=window.speechSynthesis.getVoices().find(v=>/^el[-_]/i.test(v.lang));if(v)u.voice=v;
+  u.onend=end;u.onerror=end;watch=setTimeout(()=>{window.speechSynthesis.cancel();end()},Math.max(5000,text.length*110));window.speechSynthesis.speak(u)
+ }catch{end()}
+}
+function spoken(field,value){
+ let v=String(value??'');if(!v)return '';
+ if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const [y,m,d]=v.split('-');return Number(d)+'/'+Number(m)+'/'+y}
+ if(field==='strength')return v.replace(/-/g,' με ');
+ if(field==='weight')return v.replace('.',',')+' κιλά';
+ if(field==='price')return v.replace('.',',')+' ευρώ';
+ return v;
+}
+function misunderstood(message,say){
+ note(message);if(++fails>3)return;
+ sayNext=say||('Δεν το κατάλαβα. '+(labels[state().field]||''));prompt(true);
+}
+function prompt(keepNote){
  clearTimeout(promptTimer);let g=generation,field=state().field;
  if(!active||!field)return;
  promptTimer=setTimeout(()=>{
   if(!active||generation!==g||state().field!==field)return;
-  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){note('Μίλα τώρα.');startRecognition();return}
   prompting=true;clearTimeout(restartTimer);
   if(rec){let old=rec;rec=null;old.onend=null;old.onresult=null;try{old.abort()}catch{}}
-  let finished=false;
-  function resume(){
-   if(finished)return;finished=true;clearTimeout(promptWatchdog);
-   if(!active||generation!==g)return;
-   prompting=false;note('Μίλα τώρα.');startRecognition();
+  let text=sayNext;sayNext=null;
+  if(!text){
+   text=labels[field]||'';
+   const current=document.querySelector('#answer')?.value;
+   if(current&&['price','sale','technique','bait'].includes(field))text+=', τώρα '+spoken(field,current);
+   if(sayPrefix)text=sayPrefix+'. '+text;
   }
-  try{
-   window.speechSynthesis.cancel();
-   let u=new SpeechSynthesisUtterance(labels[field]||'');u.lang='el-GR';
-   let v=window.speechSynthesis.getVoices().find(v=>/^el[-_]/i.test(v.lang));if(v)u.voice=v;
-   u.onend=resume;u.onerror=resume;
-   promptWatchdog=setTimeout(()=>{window.speechSynthesis.cancel();resume()},5000);
-   window.speechSynthesis.speak(u);
-  }catch{resume()}
+  sayPrefix='';
+  speak(text,()=>{
+   if(!active||generation!==g)return;
+   beep();setTimeout(()=>{if(!active||generation!==g)return;prompting=false;if(!keepNote)note('Μίλα τώρα.');startRecognition()},180);
+  });
  },50);
 }
 function clearNumeric(){clearTimeout(numericTimer);numericTimer=null;numericInput=null;numericDraft=''}
@@ -1337,8 +1386,8 @@ function advance(id='#next'){
  clearTimeout(interimTimer);if(rec){let old=rec;rec=null;old.onend=null;old.onresult=null;try{old.abort()}catch{}}
  b.click();
  if(!active)return;
- if(window.fishingListBusy){note('Διάλεξε τιμή από τη λίστα.');return}
- if(!document.querySelector('#answer')){stop();return}
+ if(window.fishingListBusy){note('Διάλεξε τιμή από τη λίστα.');sayPrefix='';askDialog(document.querySelector('#listDialog'));return}
+ if(!document.querySelector('#answer')){const last=sayPrefix;sayPrefix='';stop();if(last)speak(last);return}
  refresh();note('Ακούω…');prompt();
 }
 function spokenNumber(s){
@@ -1370,7 +1419,7 @@ function extractTime(s){
  let full=time(s);
  if(full&&completeTime(s))return full;
  // An explicit but invalid time must not be reinterpreted as two bare numbers.
- if(/\s(και|παρα)\s|[:]/.test(norm(s)))return null;
+ if(/\s(και|παρα)\s|[:]/.test(halves(norm(s))))return null;
  let tokens=timeTokens(s);
  for(let i=0;i+2<tokens.length;i++){
   let h=tokens[i],m=tokens[i+2];
@@ -1393,6 +1442,11 @@ function consume(raw){
  if(!n||n===label||label.startsWith(n+' '))return;
  if(n.startsWith(label+' ')){raw=raw.split(/\s+/).slice(label.split(/\s+/).length).join(' ');n=norm(raw)}
  note('Άκουσα «'+raw+'»');
+ if(/^(οχι|λαθος)$/.test(n)&&st.field!=='saveConfirm'&&input.type!=='time'&&input.dataset.kind!=='time')return;
+ if(st.mode==='catch'&&window.fishingSetCatch){
+  const parsed=parseCatch(raw),keys=Object.keys(parsed.values);
+  if(keys.length>=2&&(parsed.values.species||parsed.values.weight)){reviewSentence(parsed);return}
+ }
  if(/^(πισω|προηγουμενο πεδιο)$/.test(n)){advance('#prev');return}
  if(/^(παραλειψη|παραληψη|παραλειψε|παραληψε|παραλειπω|παραληπτω|παραλειψτε|παραληψτε|παραλειπω το πεδιο|παραλειψη πεδιου|παραληψη πεδιου|skip)$/.test(n)){advance('#skip');return}
  if(/^(επομενο πεδιο|επομενο|ναι|ενταξει)$/.test(n)){
@@ -1406,7 +1460,7 @@ function consume(raw){
   if(/^(οχι|διορθωση)$/.test(n)){clearTimeout(advanceTimer);timeDraft='';note('Πες ξανά την ώρα.');return}
   value=extractTime(raw);
   if(!value&&(/:/.test(raw)||/\s(και|παρα)\s+\S+/.test(norm(raw)))){
-   timeDraft='';note('Η ώρα δεν είναι έγκυρη. Πες ξανά ώρα και λεπτά.');return;
+   timeDraft='';misunderstood('Η ώρα δεν είναι έγκυρη. Πες ξανά ώρα και λεπτά.','Η ώρα δεν είναι έγκυρη. Πες ξανά.');return;
   }
   if(!value){
    let tokens=timeTokens(raw),previous=timeTokens(timeDraft);
@@ -1421,10 +1475,10 @@ function consume(raw){
    if(!value){
     if(numsNow.length){
      let last=numsNow.at(-1);
-     if(tokens[0]==='και'||last>23){timeDraft='και '+last;note('Άκουσα τα λεπτά '+last+'. Πες την ώρα.');return}
-     timeDraft=String(last);note('Άκουσα '+last+'. Πες τα λεπτά.');return;
+     if(tokens[0]==='και'||last>23){timeDraft='και '+last;misunderstood('Άκουσα τα λεπτά '+last+'. Πες την ώρα.','Πες την ώρα.');return}
+     timeDraft=String(last);misunderstood('Άκουσα '+last+'. Πες τα λεπτά.','Πες τα λεπτά.');return;
     }
-    note('Πες την ώρα και τα λεπτά.');return;
+    misunderstood('Πες την ώρα και τα λεπτά.','Πες την ώρα και τα λεπτά.');return;
    }
   }
   timeDraft='';
@@ -1442,8 +1496,9 @@ function consume(raw){
   let v=decimal(raw);if(Number.isFinite(v))value=String(v);
  }else if(st.field==='wind'){value=windDirection(raw)||raw}
  else value=raw;
- if(value===null||value===''){note('Άκουσα «'+raw+'». Δοκίμασε ξανά.');return}
- input.value=value;if(!input.value){note('Η τιμή δεν αναγνωρίστηκε.');return}
+ if(value===null||value===''){misunderstood('Άκουσα «'+raw+'». Δοκίμασε ξανά.');return}
+ input.value=value;if(!input.value){misunderstood('Η τιμή δεν αναγνωρίστηκε.');return}
+ fails=0;sayPrefix=spoken(st.field,value);
  input.dispatchEvent(new Event('input',{bubbles:true}));
  note('Καταχωρήθηκε '+value+'. Συνεχίζω…');clearTimeout(advanceTimer);
  advanceTimer=setTimeout(()=>{if(document.querySelector('#answer')===input)advance()},650);
@@ -1463,6 +1518,136 @@ function queueNumeric(raw,input){
   let value=numericDraft;numericDraft='';numericInput=null;
   if(active&&document.querySelector('#answer')===input)consume(value);
  },state().field==='strength'?(strength(numericDraft)?250:750):(Number.isFinite(decimal(numericDraft))&&/[,.]|(?:κομμα|ακομα|ακομη|υποδιαστολη|υποδιαιρεση|και)/.test(norm(numericDraft))?250:650));
+}
+// one question, one short spoken answer
+function ask(question,handler){
+ if(!active)return;const g=generation;prompting=true;clearTimeout(restartTimer);clearTimeout(promptTimer);
+ if(rec){let old=rec;rec=null;old.onend=null;old.onresult=null;try{old.abort()}catch{}}
+ note(question);
+ const listen=()=>{
+  if(!active||g!==generation)return;
+  let r=new Speech();rec=r;r.lang='el-GR';r.continuous=false;r.interimResults=true;
+  r.onresult=e=>{holdDisplay();if(rec!==r||!active)return;
+   const x=e.results[e.resultIndex];if(!x)return;
+   const answer=norm(x[0].transcript).replace(/[.!?;,]+/g,'').trim();
+   if(!answer||!handler.test(answer))return;
+   rec=null;r.onend=null;r.onresult=null;try{r.abort()}catch{}
+   prompting=false;handler.run(answer);
+  };
+  r.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture','network'].includes(e.error)){stop();note('Το μικρόφωνο δεν είναι διαθέσιμο.')}};
+  r.onend=()=>{if(rec!==r)return;rec=null;if(active&&g===generation)restartTimer=setTimeout(listen,200)};
+  try{holdDisplay();r.start()}catch{rec=null;prompting=false}
+ };
+ speak(question,()=>{if(!active||g!==generation)return;beep();setTimeout(listen,180)});
+}
+const YES=/^(ναι|σωστο|σωστα|ενταξει|ναι σωστο|μαλιστα)$/,NO=/^(οχι|λαθος|οχι λαθος|διορθωση)$/;
+function yesNo(question,yes,no){ask(question,{test:a=>YES.test(a)||NO.test(a),run:a=>YES.test(a)?yes():no()})}
+// spoken confirmation for the "not in the list" dialogs
+function askDialog(d){
+ if(!active||!d?.isConnected)return;
+ const buttons=[...d.querySelectorAll('button')],back=buttons.find(b=>/^(Διόρθωση απάντησης|Πίσω για διόρθωση)/.test(b.textContent));
+ const choices=buttons.filter(b=>b!==back&&b.textContent!=='Χρήση επιλογής');
+ const step=i=>{
+  if(!d.isConnected||!active)return;
+  const b=choices[i];
+  if(!b){sayNext='Πες το ξανά. '+(labels[state().field]||'');prompting=false;back?.click();return}
+  const t=b.textContent,heard=(d.textContent.match(/«([^»]+)»/)||[])[1]||'';
+  const q=/^Προσθήκη/.test(t)?'Το '+heard+' δεν είναι στη λίστα. Να το προσθέσω;':'Εννοείς '+((t.match(/«([^»]+)»/)||[])[1]||t)+';';
+  yesNo(q,()=>{if(d.isConnected)b.click()},()=>step(i+1));
+ };
+ step(0);
+}
+// one sentence -> all the fields of a catch
+const sound=s=>norm(s).replace(/ς/g,'σ').replace(/ει|οι|η|υι|υ/g,'ι').replace(/αι/g,'ε').replace(/ω/g,'ο').replace(/ου/g,'u').replace(/μπ/g,'b').replace(/ντ/g,'d').replace(/γκ|γγ/g,'g').replace(/[^\p{L}\p{N}]/gu,'').replace(/(\p{L})\1+/gu,'$1');
+const techniqueSaid={'SLOW':['σλοου','σλο','σλοου τζιγκινγκ'],'BLACK.MINNOW':['μπλακ μινου','μπλακ μινοου','μπλακ μινο'],'INCHIKU':['ιντσικου','ιντσιγκου','ιντσικο'],'TAI RUBBER':['ται ραμπερ','ταιραμπερ'],'ANGRY.EEL':['ανγκρι ιλ','εγκρι ιλ','χελι'],'TENYA':['τενια','τενγια'],'TATAKI':['τατακι'],'DROP_SHOT':['ντροπ σοτ'],'DROP_SABIKI':['ντροπ σαμπικι','σαμπικι'],'ΜΟΛΥΒΙ.ΦΥΛΑΚΑ':['μολυβι φυλακα','μολυβοφυλακας'],'ΚΟΝΤΟΦΥΛΑΚΑΣ':['κοντοφυλακα','κοντοφυλακι'],'ΣΥΡΩΜΕΝΟ':['συρτη','συρομενο'],'ΖΟΚΑ':['ζοκας']};
+const filler=new Set(['και','με','στις','στη','στην','στον','στο','το','τη','την','τα','ενα','μια','εβγαλα','επιασα','πιασα','εχω','ειδος','ψαρι','ωρα','τεχνικη','δολωμα','τιμη','πωληση','αγοραστης','βαρος','κιλα','κιλο','σε','απο','του','της']);
+function parseCatch(raw){
+ const original=String(raw).replace(/(\d)\s*(κιλ|ευρ|γραμ|€)/gi,'$1 $2').replace(/€/g,' ευρώ ').replace(/(?<!\d)[.,;!?]|[.,;!?](?!\d)/g,' ').trim().split(/\s+/);
+ const t=original.map(norm),used=t.map(()=>false),values={};
+ const free=(a,b)=>a>=0&&b<=t.length&&used.slice(a,b).every(u=>!u);
+ const take=(a,b)=>{for(let i=a;i<b;i++)used[i]=true};
+ const join=(a,b)=>t.slice(a,b).join(' ');
+ // longest number phrase ending just before index end
+ const before=(end,read)=>{for(let a=Math.max(0,end-6);a<end;a++){if(!free(a,end)||t[a]==='και'||/^(στις|ωρα)$/.test(t[a]))continue;const v=read(join(a,end));if(Number.isFinite(v))return {a,v}}return null};
+ // weight: "8 κιλά", "7 κιλά και 800", "800 γραμμάρια", "μισό κιλό"
+ for(let i=0;i<t.length&&!values.weight;i++){
+  if(!/^(κιλα|κιλο|γραμμαρια|γρ)$/.test(t[i])||used[i])continue;
+  let hit=before(i,number);let a,b=i+1,kg=null;
+  if(/^γρ/.test(t[i])){if(hit){a=hit.a;kg=hit.v/1000}}
+  else if(hit){a=hit.a;kg=hit.v;
+   let j=t[i+1]==='και'?i+2:i+1;
+   if(/^μισ[οηι]$/.test(t[j]||'')){kg+=.5;b=j+1}
+   else for(let e=Math.min(t.length,j+4);e>j;e--){const g=number(join(j,e).replace(/\s*γραμμαρια$/,''));if(Number.isInteger(g)&&g>=50&&g<1000&&!/^(ευρω|ωρα)$/.test(t[e]||'')){kg+=g/1000;b=/^γραμμαρια$/.test(t[e]||'')?e+1:e;break}}
+  }else{a=i;kg=1}
+  if(kg!==null&&free(a,b)){values.weight=String(Math.round(kg*1000)/1000);take(a,b)}
+ }
+ // price
+ for(let i=0;i<t.length&&!values.price;i++){
+  if(t[i]==='ευρω'&&!used[i]){const hit=before(i,decimal);if(hit){values.price=String(hit.v);take(hit.a,i+1);if(t[hit.a-1]==='τιμη')take(hit.a-1,hit.a)}}
+  else if(t[i]==='τιμη')for(let e=Math.min(t.length,i+4);e>i+1;e--){const v=decimal(join(i+1,e));if(free(i,e)&&Number.isFinite(v)){values.price=String(v);take(i,e);break}}
+ }
+ // time: "στις 11 και μισή", "ώρα 7 και 20"
+ for(let i=0;i<t.length&&!values.time;i++){
+  if(!/^(στις|ωρα)$/.test(t[i])||used[i])continue;
+  for(let e=Math.min(t.length,i+7);e>i+1;e--){if(!free(i+1,e))continue;const v=extractTime(original.slice(i+1,e).join(' '))||time(original.slice(i+1,e).join(' '));if(v){values.time=v;take(i,e);break}}
+ }
+ // phrases against a list
+ const find=(list,forms,max=3,loose=true)=>{
+  for(let n=max;n>=1;n--)for(let a=0;a+n<=t.length;a++){
+   if(!free(a,a+n)||(n===1&&filler.has(t[a])))continue;
+   const key=sound(join(a,a+n));if(key.length<3)continue;
+   for(const v of list)if([v,...(forms?.[v]||[])].some(f=>sound(f)===key)){take(a,a+n);return v}
+  }
+  return null;
+ };
+ const options=f=>window.fishingListOptions?.(f)||[];
+ const technique=find(options('technique'),techniqueSaid);if(technique)values.technique=technique;
+ window.fishingInlineTechnique=technique||window.fishingCatchTechnique?.()||'';
+ const baits=options('bait');window.fishingInlineTechnique=undefined;
+ // live bait first, so that "ζωντανό καλαμάρι" is not read as a species
+ for(let i=0;i<t.length&&!values.bait;i++){
+  if(!/^ζωνταν/.test(t[i])||used[i]||!t[i+1]||used[i+1])continue;
+  const word=original[i+1],match=window.fishingLiveMatch?.(original[i]+' '+word,baits)||baits.find(v=>sound(v).startsWith('ζοd')&&sound(v).endsWith(sound(word).replace(/σ$/,'')))||baits.find(v=>sound(v).startsWith('ζοd')&&sound(v).includes(sound(word).slice(0,5)));
+  values.bait=match||('ΖΩΝΤ. '+word.toLocaleUpperCase('el-GR'));take(i,i+2);
+ }
+ if(!values.bait){const bait=find(baits,null,4);if(bait)values.bait=bait}
+ for(let i=0;i<t.length;i++)if(/^(πωληση|αγοραστης)$/.test(t[i])&&t[i+1]&&!used[i+1]){const v=options('sale').find(v=>sound(v)===sound(t[i+1]));values.sale=v||original[i+1].toLocaleUpperCase('el-GR');take(i,i+2)}
+ // species: exact sound first, then close spelling
+ const species=options('species');let found=find(species,null,2);
+ if(!found)for(let n=2;n>=1&&!found;n--)for(let a=0;a+n<=t.length&&!found;a++){
+  if(!free(a,a+n)||t.slice(a,a+n).some(w=>filler.has(w)||/\d/.test(w))||join(a,a+n).length<4)continue;
+  const r=window.fishingResolveSpecies?.(original.slice(a,a+n).join(' '));if(r&&(r.kind==='exact'||r.kind==='near')){found=r.value;take(a,a+n)}
+ }
+ if(!values.sale){const sale=find(options('sale'),Object.fromEntries(options('sale').map(v=>[v,[v.replace(/[ΣΗ]$/,'')]])),2);if(sale)values.sale=sale}
+ if(found)values.species=found;
+ else if(values.weight){const i=t.findIndex((w,i)=>!used[i]&&!filler.has(w)&&w.length>=4&&!(w in nums)&&!/\d/.test(w));if(i>=0){values.species=original[i].toLocaleUpperCase('el-GR');take(i,i+1)}}
+ const left=original.filter((w,i)=>!used[i]&&!filler.has(t[i]));
+ return {values,left};
+}
+window.fishingParseCatch=parseCatch;
+const names={species:'Είδος',weight:'Βάρος',time:'Ώρα',technique:'Τεχνική',bait:'Δόλωμα',price:'Τιμή',sale:'Πώληση'};
+function reviewSentence({values,left}){
+ clearNumeric();clearTimeout(advanceTimer);clearTimeout(promptTimer);
+ const apply=()=>{
+  const saved=window.fishingSetCatch(values);
+  const d=document.createElement('dialog');d.id='listDialog';window.fishingListBusy=true;
+  const h=document.createElement('h2');h.textContent='Σωστά;';d.append(h);
+  const shown=Object.keys(names).filter(k=>String(saved[k]??'').trim());
+  for(const k of shown){const p=document.createElement('p');p.textContent=names[k]+': '+spoken(k,saved[k])+(k in values?'':' (όπως πριν)');d.append(p)}
+  if(left.length){const p=document.createElement('p');p.textContent='Δεν κατάλαβα: '+left.join(' ');d.append(p)}
+  const close=()=>{d.close();d.remove();window.fishingListBusy=false};
+  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;d.append(b)};
+  const yes=()=>{close();ask('Καταχωρήθηκε. Άλλο ψάρι ή τέλος;',{test:a=>/^(αλλο|αλλο ψαρι|αλλο αλιευμα|αλλο ειδος|τελος|τελειωσα|ολοκληρωθηκε|οχι)$/.test(a),run:a=>advance(/^αλλο/.test(a)?'#anotherCatch':'#finish')})};
+  const no=()=>{close();sayNext='Διόρθωσέ το. Πες ξανά όλη τη φράση ή το είδος.';prompting=false;prompt()};
+  button('Σωστό',yes);button('Διόρθωση',no);
+  d.addEventListener('cancel',e=>{e.preventDefault();no()});document.body.append(d);d.showModal();
+  yesNo(shown.map(k=>spoken(k,saved[k])).join(', ')+'. Σωστά;',yes,no);
+ };
+ const raw=values.species,known=!raw||window.fishingListOptions('species').includes(raw);
+ if(known){apply();return}
+ const pending=window.fishingChooseSpecies(raw);
+ const dialogs=document.querySelectorAll('dialog');askDialog(dialogs[dialogs.length-1]);
+ pending.then(v=>{if(!active)return;if(v){values.species=v;apply()}else{sayNext='Πες ξανά το είδος.';prompting=false;prompt()}});
 }
 function startRecognition(){
  if(!active||rec||prompting||window.fishingListBusy)return;
@@ -1491,7 +1676,7 @@ function startRecognition(){
    if(cmd){flushNumeric();consume(text)}
    else if(input.inputMode==='decimal'||field==='strength'){queueNumeric(text,input)}
    else consume(text);
-  },delay);
+  },delay===1400&&state().mode==='catch'?2200:delay);
  }
  r.onspeechend=()=>{if(stableText)scheduleStable(stableText,stableIndex,stableInput,400)};
  r.onresult=e=>{holdDisplay();
@@ -1576,6 +1761,7 @@ document.addEventListener('click',e=>{
  if(mic){startInline(mic);return}
  if(inlineRec&&e.isTrusted)stopInline();
  if(e.target.id==='testPlayback'){stopPrompt();playPrompt('date');let n=document.querySelector('#speechCheckStatus');if(n)n.textContent='Αν ακούς «Ημερομηνία», η εκφώνηση λειτουργεί.';return}
+ if(e.target.id==='new'||e.target.id==='commonVoice'||e.target.id==='add')wakeAudio();
  if(e.target.id==='add'||e.target.closest?.('[data-override]')){
   if(document.querySelector('#answer')){
    if(active)stop();
@@ -1590,11 +1776,12 @@ document.addEventListener('click',e=>{
   active=true;generation++;refresh();prompt();return
  }
  if(e.target.id==='voice'){
+  wakeAudio();
   if(active){stop();return}
   if(!Speech){note('Χρησιμοποίησε το μικρόφωνο του πληκτρολογίου.');document.querySelector('#answer')?.focus();return}
   active=true;generation++;refresh();prompt();return
  }
- if(e.target.closest?.('#listDialog'))return;
+ if(e.target.closest?.('dialog'))return;
  if(active&&e.isTrusted)stop();
  if(e.target.id==='finishVoice'&&Speech){
   let r=new Speech();r.lang='el-GR';r.onresult=x=>{holdDisplay();if(/ολοκληρωθ|τελειωσ/.test(norm(x.results[0][0].transcript)))document.querySelector('#fishDone')?.click();else alert('Πες «ολοκληρώθηκε».')};
@@ -2507,7 +2694,7 @@ async function appendCloudTrip(buffer, trip) {
    const button=list(anchor,'cNvPr').some(x=>(x.getAttribute('name')||'').startsWith('Άνοιγμα εφαρμογής'));
    const from=Array.from(anchor.children).find(x=>x.namespaceURI===dx&&x.localName==='from');
    const row=from&&list(from,'row')[0];if(!row)continue;
-   const delta=button?total+count+2-Number(row.textContent):count&&Number(row.textContent)>=total-1?count:0;
+   const delta=button?0:count&&Number(row.textContent)>=total-1?count:0;
    if(delta){for(const marker of Array.from(anchor.children).filter(x=>x.namespaceURI===dx&&['from','to'].includes(x.localName)))for(const r of list(marker,'row'))r.textContent=String(Number(r.textContent)+delta)}
   }
   zip.file(p,ser(d));
