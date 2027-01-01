@@ -80,7 +80,7 @@ main .sandExactHome .sandIcon,main .sandKpi .sandIcon,body[data-page=stats] main
 main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
 
 /* «Αξίζει σήμερα;» */
-.sandExactHome>.wxCard{order:1}.sandExactHome>.worth{order:2}.sandExactHome>.seaLast{order:3}
+.sandExactHome>.wxCard{order:1}.sandExactHome>.worth{order:2}.sandExactHome>.ageBtn{order:3}.sandExactHome>.ageCard{order:4}.sandExactHome>.seaLast{order:5}
 .sandExactHome>.wxCard,.sandExactHome>.worth{grid-column:1/-1;width:100%;box-sizing:border-box;min-width:0;border-radius:22px;padding:14px 10px;color:#fff;text-align:left;backdrop-filter:blur(9px)}
 .wxCard{background:rgba(20,40,130,.42);border:1.5px solid #8f7bffe6}
 .worth{background:rgba(0,150,170,.42);border:1.5px solid #00d2e6e6}
@@ -103,3 +103,15 @@ main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
 .worthDot.green{background:#3ee57a}.worthDot.amber{background:#ffd23f}.worthDot.red{background:#ff5b5b}
 .worthWhy{font-size:.9rem;padding:0 4px}
 .fishCell.night{background:rgba(10,10,50,.35)}.fishCell.night b{opacity:.45}
+
+/* «Πόσων χρονών είναι;» */
+main .sandExactHome>.ageBtn,main .sandExactHome>.ageCard{grid-column:1/-1;width:100%;box-sizing:border-box;min-width:0;border-radius:22px;color:#fff;background:rgba(75,55,125,.39)!important;border:1.5px solid rgba(190,170,240,.6)!important;backdrop-filter:blur(9px)}
+html body main#app .sandExactHome>button.ageBtn{min-height:52px;font-size:1.1rem;font-weight:700;color:#fff!important;background:rgba(75,55,125,.61)!important;border:1.5px solid rgba(190,170,240,.8)!important;box-shadow:none!important}
+main .sandExactHome>.ageCard{padding:12px 6px}
+main .sandExactHome>.ageCard[hidden]{display:none}
+.ageGrid{display:grid;grid-template-columns:60px repeat(10,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums}
+.ageKg{text-align:center;font-size:.85rem;font-weight:700;color:#e6d3a3;padding:2px 0}
+.ageName{font-size:.72rem;display:flex;flex-direction:column;justify-content:center;line-height:1.15;text-align:left}
+.ageName small{font-size:.75rem;opacity:.85}
+.ageCell{min-height:40px;border-radius:9px;background:#4b477a;border-bottom:5px solid transparent;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
+.ageNote{font-size:.72rem;opacity:.9;padding:8px 4px 0;line-height:1.35;text-align:left}
