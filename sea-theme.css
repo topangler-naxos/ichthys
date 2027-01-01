@@ -78,3 +78,16 @@ body section>details summary,#supportTools summary,#supportTools p{color:#fff!im
 body section>details button,#supportTools button{background:rgba(120,80,220,.72)!important;border:1.5px solid #7850dc!important;color:#fff!important}
 main .sandExactHome .sandIcon,main .sandKpi .sandIcon,body[data-page=stats] main .sandKpi .sandIcon{color:#fff!important}
 main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
+
+/* «Αξίζει σήμερα;» */
+.sandExactHome>.worth{order:1}.sandExactHome>.seaLast{order:2}
+.worth{grid-column:1/-1;border-radius:22px;padding:14px 16px;background:rgba(0,170,190,.34);border:1.5px solid #00d2e6e6;backdrop-filter:blur(9px)}
+.worth .worthTitle,.worth .worthNote{display:block;font-size:.8rem;opacity:.9}
+.worthHead{display:flex;align-items:center;gap:10px;font-size:1.5rem;margin:6px 0 2px}
+.worthDot{width:20px;height:20px;border-radius:50%;flex:none;background:#aab}
+.worthDot.green{background:#3ee57a}.worthDot.amber{background:#ffd23f}.worthDot.red{background:#ff5b5b}
+.worthWhy{font-size:.95rem}
+.worthDays{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 8px}
+.worthDay{border-radius:12px;padding:6px 0;text-align:center;background:rgba(255,255,255,.14);border-bottom:6px solid #aab}
+.worthDay small{display:block;font-size:.72rem}.worthDay b{font-size:.82rem}
+.worthDay.green{border-color:#3ee57a}.worthDay.amber{border-color:#ffd23f}.worthDay.red{border-color:#ff5b5b}
