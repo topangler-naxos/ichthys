@@ -80,7 +80,7 @@ main .sandExactHome .sandIcon,main .sandKpi .sandIcon,body[data-page=stats] main
 main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
 
 /* «Αξίζει σήμερα;» */
-.sandExactHome>.wxCard{order:1}.sandExactHome>.worth{order:2}.sandExactHome>.ageBtn{order:3}.sandExactHome>.ageCard{order:4}
+.sandExactHome>.wxCard{order:1}.sandExactHome>.worth{order:2}.sandExactHome>.ageBtn{order:3}.sandExactHome>.ageCard{order:4}.sandExactHome>.xlsBtn{order:5}
 .sandExactHome>.wxCard,.sandExactHome>.worth{grid-column:1/-1;width:100%;box-sizing:border-box;min-width:0;border-radius:22px;padding:14px 10px;color:#fff;text-align:left;backdrop-filter:blur(9px)}
 .wxCard{background:rgba(20,40,130,.42);border:1.5px solid #8f7bffe6}
 .worth{background:rgba(0,150,170,.42);border:1.5px solid #00d2e6e6}
@@ -115,3 +115,4 @@ main .sandExactHome>.ageCard[hidden]{display:none}
 .ageName small{font-size:.75rem;opacity:.85}
 .ageCell{min-height:40px;border-radius:9px;background:#4b477a;border-bottom:5px solid transparent;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
 .ageNote{font-size:.72rem;opacity:.9;padding:8px 4px 0;line-height:1.35;text-align:left}
+html body main#app .sandExactHome>a.xlsBtn{grid-column:1/-1;width:100%;box-sizing:border-box;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:22px;font-size:1.1rem;font-weight:700;color:#fff!important;background:rgba(75,55,125,.61)!important;border:1.5px solid rgba(190,170,240,.8)!important;backdrop-filter:blur(9px)}
