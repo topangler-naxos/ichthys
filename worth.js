@@ -8,7 +8,7 @@
  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const DAY=['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'];
  const DATA={"R":[[0.44,1.68,1.67,3.08,3.28],[2.91,1.89,2.33,2.45,2.93],[1.52,0.76,1.55,2.96,2.65],[1.19,2.25,2.12,8.9,3.65]],"S":[[["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΦΑΓΚΡΙ","ΣΦΥΡΙΔΑ"]],[["ΣΦΥΡΙΔΑ","ΤΣΑΟΥΣΙ"],["ΣΤΗΡΑ","ΣΦΥΡΙΔΑ"],["ΣΦΥΡΙΔΑ","ΣΤΗΡΑ"],["ΣΤΗΡΑ","ΣΦΥΡΙΔΑ"],["ΣΦΥΡΙΔΑ","ΤΣΑΟΥΣΙ"]],[["ΣΦΥΡΙΔΑ","ΤΣΑΟΥΣΙ"],["ΣΦΥΡΙΔΑ","ΤΣΑΟΥΣΙ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"]],[["ΣΦΥΡΙΔΑ","ΤΣΑΟΥΣΙ"],["ΤΣΑΟΥΣΙ","ΣΦΥΡΙΔΑ"],["ΤΣΑΟΥΣΙ","ΣΤΗΡΑ"],["ΤΣΑΟΥΣΙ","ΦΑΓΚΡΙ"],["ΤΣΑΟΥΣΙ","ΣΤΗΡΑ"]]],"H":[[62,123,146,118,30],[198,233,239,218,186],[187,191,179,153,118],[108,201,240,222,40]],"n":397};
- const BLOCKS=[6,9,12,15,18],DIR=['Β','ΒΑ','Α','ΝΑ','Ν','ΝΔ','Δ','ΒΔ'];
+ const BLOCKS=[6,9,12,15,18,21],DIR=['Β','ΒΑ','Α','ΝΑ','Ν','ΝΔ','Δ','ΒΔ'];
  const NAME={'ΤΣΑΟΥΣΙ':'Τσαούσι','ΣΦΥΡΙΔΑ':'Σφυρίδα','ΦΑΓΚΡΙ':'Φαγκρί','ΣΤΗΡΑ':'Στήρα'};
  let forecast=null,tried=0;
  try{forecast=JSON.parse(localStorage.getItem(KEY))}catch{}
@@ -19,25 +19,36 @@
   return {text:pct+'% '+(waning?'σε πτώση':'γέμιση'),factor:pct<25?1:waning?0.9:1.15};
  }
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
- const hh=h=>String(h).padStart(2,'0');
+ const h12=h=>h%12||12;
+ // Ανατολή και δύση (ώρα κινητού) για Αστρακερή – Ερείκουσα.
+ function sun(d){
+  const n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1),rad=Math.PI/180;
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const ha=Math.acos(Math.cos(90.833*rad)/(Math.cos(PLACE.lat*rad)*Math.cos(dec))-Math.tan(PLACE.lat*rad)*Math.tan(dec))/rad;
+  const local=a=>(720-4*(PLACE.lon+a)-eq)/60-d.getTimezoneOffset()/60;
+  return {rise:local(ha),set:local(-ha)};
+ }
+ const clock=t=>{const m=Math.round(t*6)*10;return h12(Math.floor(m/60))+':'+String(m%60).padStart(2,'0')};
  function days(){
-  const now=new Date(),first=now.getHours()>=18?1:0;
+  const now=new Date(),first=now.getHours()+now.getMinutes()/60>sun(now).set+1?1:0;
   return [0,1,2].map(i=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+first+i,12),date=iso(d);
    const today=date===iso(now);
    return {d,date,label:(today?'Σήμερα':DAY[d.getDay()])+' '+d.getDate()+'/'+(d.getMonth()+1),past:h=>today&&now.getHours()>=h+3}});
  }
  function judge(day){
   const q=Math.floor(day.d.getMonth()/3),m=moon(day.date),wind=forecast?.days?.[day.date];
+  const s=sun(day.d);
   return BLOCKS.map((h,i)=>{
-   const w=wind?.[h];let r=DATA.R[q][i]*(m?.factor??1);
+   const w=wind?.[h],night=h+1.5>s.set+1||h+1.5<s.rise-1;let r=(DATA.R[q][i]??0)*(m?.factor??1);
    if(w&&w.bf>=4)r*=0.8;
    const no=!!w&&w.bf>=6;
-   return {h,w,r,no,fish:no?0:r>=5?3:r>=2.5?2:r>=1.3?1:0,few:DATA.H[q][i]<50,sp:DATA.S[q][i],past:day.past(h)};
+   return {h,w,r,no,night,fish:no||night?0:r>=5?3:r>=2.5?2:r>=1.3?1:0,sp:DATA.S[q][i]??[],past:day.past(h)};
   });
  }
  function grid(list,cell){
   const g=el('div','wxGrid');
-  g.append(el('span'));for(const h of BLOCKS)g.append(el('small','wxHour',hh(h)+'–'+hh(h+3)));
+  g.append(el('span'));for(const h of BLOCKS)g.append(el('small','wxHour',String(h12(h))));
   for(const day of list){g.append(el('small','wxDayName',day.label));for(const b of judge(day))g.append(cell(b))}
   return g;
  }
@@ -55,20 +66,26 @@
    el('small','wxNote',(age?'Ενημέρωση '+age+' · ':'Χωρίς σύνδεση για πρόγνωση · ')+'ECMWF και GFS, ο δυνατότερος. Δες και το δελτίο της ΕΜΥ.'));
  }
  function drawWorth(card,list){
-  const now=judge(list[0]).filter(b=>!b.past),m=moon(list[0].date);
-  const rough=now.length&&now.every(b=>b.no);
-  const best=now.filter(b=>!b.no).sort((a,b)=>b.r-a.r)[0];
+  const day=list[0],m=moon(day.date),blocks=judge(day),light=blocks.filter(b=>!b.past&&!b.night);
+  const set=sun(day.d).set,dusk=blocks.find(b=>set>=b.h&&set<b.h+3);
+  const rough=light.length&&light.every(b=>b.no);
+  const byData=light.filter(b=>!b.no).sort((a,b)=>b.r-a.r)[0];
+  // Καλύτερη ώρα: γύρω από τη δύση, εκτός αν τότε φυσάει πολύ.
+  const atDusk=dusk&&!dusk.no&&!dusk.past,best=atDusk?dusk:byData;
   let level='none',word='—';
   if(rough){level='red';word='Καλύτερα όχι, φυσάει'}
   else if(best){
-   word=best.fish>=3?'Πολύ καλή':best.fish===2?'Αξίζει':'Μέτρια';
-   level=best.fish>=2?'green':'amber';
+   const fish=Math.max(byData?.fish??0,atDusk?2:0);
+   word=fish>=3?'Πολύ καλή':fish===2?'Αξίζει':'Μέτρια';
+   level=fish>=2?'green':'amber';
    if(best.w?.bf>=4){level='amber';word+=', με αέρα'}
   }
   const head=el('div','worthHead');head.append(el('i','worthDot '+level),el('b','',word));
-  const why=rough||!best?'':'Καλύτερη ώρα '+hh(best.h)+':00–'+hh(best.h+3)+':00 · '+best.sp.map(s=>NAME[s]||s).join(', ');
+  const when=atDusk?clock(set-1)+' με '+clock(set+1)+' (δύση '+clock(set)+')':best?'από τις '+h12(best.h)+' ως τις '+h12(best.h+3):'';
+  const why=rough||!best?'':'Καλύτερη ώρα '+when+' · '+best.sp.map(s=>NAME[s]||s).join(', ');
   const g=grid(list,b=>{
-   const c=el('div','wxCell fishCell'+(b.past?' past':'')+(b.fish>=3?' top':''));
+   const c=el('div','wxCell fishCell'+(b.past?' past':'')+(b.night?' night':'')+(b.fish>=3?' top':''));
+   if(b.night){c.append(el('b','wxNo','☾'));return c}
    c.append(b.no?el('b','wxNo','✕'):b.fish?el('span','fishes'):el('b','wxNo','·'));
    const f=c.querySelector('.fishes');if(f)for(let i=0;i<b.fish;i++)f.append(el('i','fishIcon'));
    return c;

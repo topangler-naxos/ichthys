@@ -86,8 +86,8 @@ main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
 .worth{background:rgba(0,150,170,.42);border:1.5px solid #00d2e6e6}
 .wxTitle{display:block;font-size:1.15rem;padding:0 4px}
 .wxSub,.wxNote{display:block;font-size:.74rem;opacity:.9;padding:0 4px;line-height:1.35}
-.wxGrid{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 8px;align-items:stretch}
-.wxHour{font-size:.66rem;text-align:center;align-self:end;white-space:nowrap}
+.wxGrid{display:grid;grid-template-columns:52px repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 8px;align-items:stretch}
+.wxHour{font-size:.9rem;font-weight:700;text-align:center;align-self:end;white-space:nowrap}
 .wxDayName{font-size:.72rem;font-weight:700;align-self:center;line-height:1.2}
 .wxCell{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;background:rgba(255,255,255,.15);border-bottom:5px solid transparent}
 .wxCell.green{border-bottom-color:#3ee57a}.wxCell.amber{border-bottom-color:#ffd23f}.wxCell.red{border-bottom-color:#ff5b5b;background:rgba(255,91,91,.25)}
@@ -102,3 +102,4 @@ main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
 .worthDot{width:18px;height:18px;border-radius:50%;flex:none;background:#aab}
 .worthDot.green{background:#3ee57a}.worthDot.amber{background:#ffd23f}.worthDot.red{background:#ff5b5b}
 .worthWhy{font-size:.9rem;padding:0 4px}
+.fishCell.night{background:rgba(10,10,50,.35)}.fishCell.night b{opacity:.45}
