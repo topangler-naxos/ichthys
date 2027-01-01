@@ -7,10 +7,14 @@
   return list.reduce((best,t)=>!best||t.common.date>best.common.date?t:best,null);
  }
  function paint(){
-  if(document.body.dataset.page==='home'){
+  const page=document.body.dataset.page;
+  if(page==='home'){
    const brand=app.querySelector('.brand');
    if(brand&&!brand.querySelector('.seaSub'))brand.insertAdjacentHTML('beforeend','<div class="seaSub">ΗΜΕΡΟΛΟΓΙΟ ΑΛΙΕΙΑΣ</div>');
-   const home=app.querySelector('.sandExactHome'),t=home&&!home.querySelector('.seaLast')&&lastTrip();
+  }
+  // Η τελευταία εξόρμηση φαίνεται στη σελίδα της καταχώρησης, όχι στην αρχική.
+  if(page==='common'||page==='commonVoice'){
+   const t=!app.querySelector('.seaLast')&&lastTrip();
    if(t){
     let kg=0,value=0,priced=false;
     for(const c of t.catches){const w=num(c.weight),p=num(c.price);kg+=w||0;if(w!==null&&p!==null){value+=w*p;priced=true}}
@@ -19,7 +23,7 @@
     const [,m,d]=t.common.date.split('-');
     title.textContent=['Τελευταία εξόρμηση',Number(d)+'/'+Number(m)+'/'+t.common.date.slice(0,4),t.common.area,t.excelSource?'από Excel':'μόνο στο κινητό'].filter(Boolean).join(' · ');
     for(const text of [kg.toLocaleString('el-GR',{maximumFractionDigits:1})+' κιλά',priced?Math.round(value).toLocaleString('el-GR')+' €':'']){const b=document.createElement('b');b.textContent=text;row.append(b)}
-    card.append(title,row);home.append(card);
+    card.append(title,row);app.append(card);
    }
   }
   let k=0;

@@ -48,7 +48,7 @@ main .sandExactHome .sandExactSync button{flex-direction:column;align-items:flex
 .sandExactVoice .sandIcon,.sandExactSync button .sandIcon{width:30px!important;height:30px!important}
 .sandExactSync button span{flex:none!important}
 .sandExactSync .sandSyncMark{position:absolute;right:14px;top:14px}
-.seaLast{grid-column:1/-1;border-radius:22px;padding:14px 18px;background:rgba(255,140,40,.38);border:1.5px solid #ff8c28f2;backdrop-filter:blur(9px)}
+.seaLast{margin:14px 0;color:#fff;border-radius:22px;padding:14px 18px;background:rgba(255,140,40,.38);border:1.5px solid #ff8c28f2;backdrop-filter:blur(9px)}
 .seaLast small{display:block;opacity:.85;font-size:.85rem}
 .seaLast div{display:flex;justify-content:space-between;font-size:1.6rem;font-weight:700;margin-top:4px}
 
@@ -80,7 +80,7 @@ main .sandExactHome .sandIcon,main .sandKpi .sandIcon,body[data-page=stats] main
 main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
 
 /* «Αξίζει σήμερα;» */
-.sandExactHome>.wxCard{order:1}.sandExactHome>.worth{order:2}.sandExactHome>.ageBtn{order:3}.sandExactHome>.ageCard{order:4}.sandExactHome>.seaLast{order:5}
+.sandExactHome>.wxCard{order:1}.sandExactHome>.worth{order:2}.sandExactHome>.ageBtn{order:3}.sandExactHome>.ageCard{order:4}
 .sandExactHome>.wxCard,.sandExactHome>.worth{grid-column:1/-1;width:100%;box-sizing:border-box;min-width:0;border-radius:22px;padding:14px 10px;color:#fff;text-align:left;backdrop-filter:blur(9px)}
 .wxCard{background:rgba(20,40,130,.42);border:1.5px solid #8f7bffe6}
 .worth{background:rgba(0,150,170,.42);border:1.5px solid #00d2e6e6}
