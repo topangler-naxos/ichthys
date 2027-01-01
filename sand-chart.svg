@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="240" viewBox="0 0 680 240" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a99b7f" stroke-opacity=".22" stroke-width=".8"/></pattern>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f8efd9"/><stop offset="1" stop-color="#eaddc1"/></linearGradient>
+</defs>
+<path fill="url(#paper)" d="M0 0h680v240H0z"/><path fill="url(#grid)" d="M0 0h680v240H0z"/>
+<g fill="none" stroke="#9e9177" stroke-width="1" opacity=".43">
+<path d="M-18 28C42 5 88 11 109 40s2 52 33 67 52 24 48 52-45 44-80 46-77 27-91 51"/>
+<path d="M-20 38C36 17 76 21 97 48s3 53 34 68 48 25 43 46-41 35-72 38-71 30-88 53"/>
+<path d="M-20 49C33 27 68 32 84 54s1 54 34 72 43 24 39 39-35 29-65 33-64 32-85 55"/>
+<path d="M-20 63C30 38 55 42 70 63s2 53 34 71 38 23 32 34-32 21-55 26-61 34-83 58"/>
+<path d="M-20 79C25 53 46 55 57 73s0 50 32 70 30 23 25 27-27 17-44 23-58 34-79 54"/>
+<path d="M-20 94C18 66 34 69 44 87s0 49 29 66 22 17 16 21-25 13-38 23-44 36-60 48"/>
+<path d="M476 -20c-18 42 12 53 43 65s44 32 39 56-23 42-5 65 64 28 87 73"/>
+<path d="M490 -20c-16 36 10 46 42 59s46 37 40 65-19 38-3 58 59 28 82 75"/>
+<path d="M505 -20c-15 30 11 42 39 53s46 38 42 70-18 40-2 57 58 30 78 76"/>
+<path d="M520 -20c-12 26 10 34 37 46s49 43 43 77-15 38 1 54 52 31 76 77"/>
+<path d="M535 -20c-11 20 11 31 32 40s52 43 47 80-13 40 3 55 50 34 71 74"/>
+<path d="M551 -20c-9 17 11 24 28 34s51 44 49 84-10 41 4 54 44 34 66 72"/>
+<path d="M0 222c86-14 145 7 211-8s117-28 183-16 121 35 196 23" stroke-dasharray="4 5"/>
+</g>
+<g transform="translate(644 43) scale(.78)" fill="none" stroke="#7e8d7f" opacity=".7">
+<circle r="27"/><circle r="22" stroke-width=".7"/>
+<path d="M0-32V32M-32 0H32M-19-19 19 19M19-19-19 19" stroke-width=".8"/>
+<path d="M0-27 5 0 0-5-5 0Z" fill="#758778"/><path d="M0 27 5 0 0 5-5 0Z" fill="#b9aa8e"/>
+<circle r="2" fill="#758778"/>
+<g fill="#758778" stroke="none" font-family="Georgia,serif" font-size="9" text-anchor="middle"><text y="-36">Β</text><text y="42">Ν</text><text x="-38" y="3">Δ</text><text x="38" y="3">Α</text></g>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+body[data-page=stats]{background:linear-gradient(150deg,#f8f0e2 0%,#eee2cd 100%);color:#213b3d;--deep:#123f44;--ink:#213b3d;--muted:#516563;--sea:#14575c;--line:#d8cbb5;--paper:#fffaf0}
+body[data-page=stats] main{max-width:520px;padding:12px 16px 100px}
+body[data-page=stats] #releaseStamp{display:none}
+body[data-page=stats] .sandPageHeading{margin:12px 0 20px}
+body[data-page=stats] .sandPageHeading h1{font-size:clamp(1.65rem,6vw,2rem);font-weight:750;letter-spacing:-.035em;color:#123f44}
+body[data-page=stats] .sandPeriod{background:#e8e4d6;border:1px solid #d8cbb5;border-radius:12px;padding:3px;gap:2px}
+body[data-page=stats] .sandPeriod button{min-height:40px;border-radius:9px;color:#213b3d;font-size:.95rem;font-weight:550}
+body[data-page=stats] .sandPeriod button[aria-pressed=true]{background:#14575c;color:white;box-shadow:none}
+.statsPickers{display:flex;gap:10px;margin:14px 0 4px;align-items:end}
+.statsPickers label{display:grid;gap:4px;flex:1;min-width:0;font-size:.83rem;color:#516563;font-weight:600}
+.statsPickers label:has(input){flex:0 1 105px}
+.statsPickers select,.statsPickers input{box-sizing:border-box;width:100%;min-width:0;min-height:41px;margin:0;padding:7px 10px;background:#fffaf0;border:1px solid #c8b99f;border-radius:10px;color:#213b3d;font-size:1rem}
+body[data-page=stats] .sandRange{margin:4px 0 10px;gap:8px;color:#213b3d}
+body[data-page=stats] .sandRange button{width:32px;min-height:32px;background:transparent;color:#386b70;font-size:1.4rem;border:0}
+body[data-page=stats] .sandRange strong{font-size:.87rem;font-weight:600}
+body[data-page=stats] .sandChart{background:#fffaf0;border:1px solid #d8cbb5;box-shadow:0 1px 3px #1e40500a;border-radius:17px;padding:15px 12px 8px;margin:0}
+body[data-page=stats] .sandChart h2{font-size:1.25rem;font-weight:750;margin:0 0 10px;color:#123f44;letter-spacing:-.02em}
+.statsSvg{display:block;width:100%;height:auto;overflow:visible}
+.statsSvg .axisLabel{font-family:system-ui,sans-serif;font-size:11px;fill:#304958}
+.chartNote{display:block;text-align:right;font-size:.7rem;color:#516563;margin:0 4px 2px}
+body[data-page=stats] .sandKpis{gap:9px;margin:14px 0}
+body[data-page=stats] .sandKpi{background:#fffaf0;border:1px solid #d8cbb5;border-radius:15px;padding:13px 3px;gap:7px;box-shadow:0 1px 3px #1e40500a}
+body[data-page=stats] .sandKpi .sandIcon{width:29px;height:29px;color:#347a76}
+body[data-page=stats] .sandKpi span{font-size:clamp(.76rem,3.8vw,1rem);color:#213b3d}
+body[data-page=stats] .sandKpi strong{font-size:clamp(.95rem,4.6vw,1.35rem);font-weight:750;color:#123f44;overflow-wrap:anywhere;line-height:1.2}
+body[data-page=stats] .sandSource{margin:9px 0;color:#516563}
+body[data-page=stats] .sandNav{background:#fffaf0;border-color:#d8cbb5}
+body[data-page=stats] .sandNav button[aria-current=page]{background:#dcebe5;color:#123f44}
+body[data-page=stats]{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body[data-page=stats] main > .brand,body[data-page=stats] main > #status{display:none}
+body[data-page=stats] .sandPeriod{display:flex;align-items:stretch}
+body[data-page=stats] .sandPeriod button{flex:1;width:auto;margin:0;padding:7px 3px;border:0;background:transparent}
+body[data-page=stats] .sandPeriod button[aria-pressed=true]{background:#14575c;color:white}
+body[data-page=stats] .sandRange{display:flex;align-items:center;justify-content:space-between}
+body[data-page=stats] .sandRange button{width:32px;padding:0;margin:0}
+body[data-page=stats] .sandKpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-page=stats] .sandKpi{display:grid;justify-items:center;align-content:center;min-width:0;text-align:center}
+body[data-page=stats] .sandKpi .sandIcon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+body[data-page=stats] .sandPageHeading{text-align:center;margin:14px 0 20px}
+body[data-page=stats] .sandSource{font-size:.78rem}
+body[data-page=stats] .sandRange button:hover{background:#e8e4d6}
+
+body[data-page=stats] h1,body[data-page=stats] h2,body[data-page=stats] h3,
+body[data-page=stats] .sandKpi strong{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body[data-page=stats] .sandChart h2{font-weight:700}
+body[data-page=stats] .statsSvg .axisLabel{font-size:12px}
+
+.statsDialog{width:min(360px,calc(100% - 32px));box-sizing:border-box;border:1px solid #c8b99f;border-radius:20px;padding:20px;background:#fffaf0;color:#213b3d;box-shadow:0 12px 40px #213b3d33}
+.statsDialog::backdrop{background:#213b3d66}
+.statsDialog form,.statsDialog label{display:grid;gap:8px}
+.statsDialog form{gap:14px}
+.statsDialog h2{margin:0 0 2px;font:700 1.3rem system-ui,sans-serif}
+.statsDialog label{font:600 .9rem system-ui,sans-serif;color:#516563}
+.statsDialog input,.statsDialog select{width:100%;min-height:44px;margin:0;padding:8px 10px;background:white;border:1px solid #c8b99f;border-radius:10px;color:#213b3d}
+.statsDialogActions{display:flex;gap:8px}
+.statsDialogActions button{flex:1;width:auto;margin:0;min-height:43px;background:#14575c;color:white;border:0}
+.statsDialogActions [data-stats-cancel]{background:#e8e4d6;color:#213b3d}
+
+body[data-page=stats] .sandChart{margin-top:22px}
+body[data-page=stats] .sandKpis{margin-top:20px}
+
+body[data-page=stats] .statsSvg rect{fill:#347a76}
+body[data-page=stats] .statsSvg line{stroke:#d8cbb5}
+body[data-page=stats] .statsSvg .axisLabel{fill:#516563}
+body[data-page=stats] .sandNav{background:#f6eddb;border-color:#d8cbb5}
+body[data-page=stats] .sandChart,body[data-page=stats] .sandKpi{box-shadow:0 2px 8px #66502e0b}
