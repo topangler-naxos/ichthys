@@ -580,7 +580,7 @@ input,select{background:#fcfdff;color:var(--ink);border:1px solid #a9c1de}
   'no-speech':'Δεν ανιχνεύτηκε ομιλία.',
   'aborted':'Η ακρόαση διακόπηκε.'
  })[code]||('Η αναγνώριση σταμάτησε ('+String(code||'άγνωστο')+').');
-};</script><link rel="stylesheet" href="./sand-theme.css"><link rel="stylesheet" href="./sand-layout-64.css"><link rel="stylesheet" href="./sand-stats-66.css"><link rel="stylesheet" href="./sea-theme.css"><script>let screenUntil=0,screenHold=null,holdTimer,asking=false;
+};</script><link rel="stylesheet" href="./sand-theme.css?v=79"><link rel="stylesheet" href="./sand-layout-64.css?v=79"><link rel="stylesheet" href="./sand-stats-66.css?v=79"><link rel="stylesheet" href="./sea-theme.css?v=79"><script>let screenUntil=0,screenHold=null,holdTimer,asking=false;
 async function holdDisplay(extend=true){
  if(extend)screenUntil=Date.now()+120000;
  clearTimeout(holdTimer);
@@ -2538,7 +2538,7 @@ render();refreshFromCloud();
   }catch{message.textContent='Το αντίγραφο δεν αναγνωρίστηκε.'}finally{e.target.value=''}
  };
 })();
-</script><script src="./weather-history.js"></script><script>// Edit the Office Open XML package locally in the browser. Preserve VBA and other parts.
+</script><script src="./weather-history.js?v=79"></script><script>// Edit the Office Open XML package locally in the browser. Preserve VBA and other parts.
 // Excel rebuilds the calculation chain when the workbook is opened.
 async function stripCalcChain(zip) {
  const name='xl/calcChain.xml',rels='xl/_rels/workbook.xml.rels',types='[Content_Types].xml';
@@ -3019,7 +3019,7 @@ document.addEventListener('click',async function fishingDiagnostic(event){
  }catch(e){say('Ο έλεγχος σταμάτησε στο στάδιο «'+stage+'». '+(e.message||'Σφάλμα σύνδεσης.'))}
  finally{button.disabled=false}
 });
-</script><script src="./voice-edit-75.js"></script><script src="./sand-theme.js"></script><script src="./sand-pages-65.js"></script><script src="./sea-theme.js"></script><script src="./worth.js"></script><script>new MutationObserver(()=>{const t=document.querySelector(".sandExactSync #syncHealth"),m=document.querySelector(".sandSyncMark");if(m)m.classList.toggle("ok",!!t&&t.textContent.startsWith("Τα αντίγραφα συμφωνούν."));}).observe(document.body,{subtree:true,childList:true,characterData:true});</script><script>
+</script><script src="./voice-edit-75.js?v=79"></script><script src="./sand-theme.js?v=79"></script><script src="./sand-pages-65.js?v=79"></script><script src="./sea-theme.js?v=79"></script><script src="./worth.js?v=79"></script><script>new MutationObserver(()=>{const t=document.querySelector(".sandExactSync #syncHealth"),m=document.querySelector(".sandSyncMark");if(m)m.classList.toggle("ok",!!t&&t.textContent.startsWith("Τα αντίγραφα συμφωνούν."));}).observe(document.body,{subtree:true,childList:true,characterData:true});</script><script>
 (()=>{
  const previous=new WeakMap(),approved=new WeakSet();let pending=0;
  const isSpecies=e=>e?.matches?.('[data-edit-field="species"]');
