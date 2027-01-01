@@ -1,0 +1,80 @@
+/* Βυθός: underwater look. Loaded last, so it sits on top of the sand layout. */
+body,body[data-page]{background:#1b0f45!important;color:#fff!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("./sea.svg") center/100% 100% no-repeat;pointer-events:none}
+body[data-page=home]::before{background-image:url("./sea-home.svg")}
+main{background:transparent!important}
+#releaseStamp{background:transparent!important;color:#fff!important;opacity:.7}
+#storageNotice{color:#0b1b33!important}
+
+/* header */
+.brand{background:transparent!important;border:0!important;box-shadow:none!important}
+.brand::before,.brand::after,.brand .compassRose,.brandLine .brandMark{display:none!important}
+.brand .brandLogo{filter:brightness(0) invert(1)}
+.brandTitle{color:#fff!important}
+body[data-page=home] .brand{aspect-ratio:auto!important;height:clamp(270px,47vh,398px);margin-bottom:0}
+body[data-page=home] .brandLine{display:none!important}
+body[data-page=home] .brandLogo{opacity:1!important;position:absolute;width:270px;max-width:75%;left:50%!important;top:52px!important;transform:translateX(-50%)}
+body[data-page=home] .brand .seaSub{position:absolute;left:0;right:0;top:162px;text-align:center;letter-spacing:.34em;font-size:13px;color:#fff}
+
+/* panels */
+main section,main article,main details{background:rgba(10,25,70,.4)!important;border:1.5px solid rgba(150,200,255,.25)!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(8px)}
+main h1,main h2,main h3,main summary,main p,main label,main .muted,main strong,main span,main small,main a{color:#fff!important}
+
+/* buttons: yellow for the main one, the others take turns */
+main button,main button.secondary{background:rgba(255,255,255,.17)!important;border:1.5px solid rgba(255,255,255,.45)!important;color:#fff!important}
+main button:not(.secondary):not([aria-pressed=false]):not(.sandNav button):not(.sandExactVoice):not(.sandExactSync button){background:#ffd23f!important;border-color:#ffd23f!important;color:#06283d!important}
+main button:not(.secondary):not([aria-pressed=false]):not(.sandNav button):not(.sandExactVoice):not(.sandExactSync button) span{color:#06283d!important}
+main button.secondary[data-hue="0"]{background:rgba(236,40,150,.72)!important;border-color:#ec2896!important}
+main button.secondary[data-hue="1"]{background:rgba(30,180,100,.72)!important;border-color:#1eb464!important}
+main button.secondary[data-hue="2"]{background:rgba(240,130,30,.72)!important;border-color:#f0821e!important}
+main button.secondary[data-hue="3"]{background:rgba(120,80,220,.72)!important;border-color:#7850dc!important}
+main button.secondary[data-hue="4"]{background:rgba(0,170,190,.72)!important;border-color:#00aabe!important}
+main button:disabled{opacity:.45}
+main input,main select,main textarea{background:rgba(255,255,255,.93)!important;color:#0b1b33!important}
+.status,main .voicePreview{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:#fff4!important}
+.status:empty{display:none!important}
+
+/* home */
+body[data-page=home] .sandExactHome{grid-template-columns:1fr 1fr;gap:12px;margin-top:0}
+main .sandExactHome .sandExactPrimary{grid-column:1/-1;min-height:104px;border-radius:44px;gap:18px;padding:18px 24px;font-size:1.4rem;box-shadow:0 10px 24px #0006!important}
+main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important;border:0;padding:0}
+.sandExactPrimary span::after{content:"Με φωνή, από την αρχή";display:block;font-size:.95rem;font-weight:400}
+.sandExactPrimary b{display:none}
+main .sandExactHome .sandExactVoice{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;min-height:126px;border-radius:22px;background:rgba(236,40,150,.38)!important;border-color:#ec2896f2!important;color:#fff!important;backdrop-filter:blur(9px)}
+main .sandExactHome .sandExactVoice span{flex:none;color:#fff!important}
+.sandExactVoice b{display:none}
+main .sandExactHome .sandExactSync{border-radius:22px;background:rgba(30,200,110,.38)!important;border-color:#1ec86ef2!important}
+main .sandExactHome .sandExactSync button{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;height:100%;min-height:122px;background:transparent!important;border:0!important;color:#fff!important;position:relative}
+.sandExactVoice .sandIcon,.sandExactSync button .sandIcon{width:30px!important;height:30px!important}
+.sandExactSync button span{flex:none!important}
+.sandExactSync .sandSyncMark{position:absolute;right:14px;top:14px}
+.seaLast{grid-column:1/-1;border-radius:22px;padding:14px 18px;background:rgba(255,140,40,.38);border:1.5px solid #ff8c28f2;backdrop-filter:blur(9px)}
+.seaLast small{display:block;opacity:.85;font-size:.85rem}
+.seaLast div{display:flex;justify-content:space-between;font-size:1.6rem;font-weight:700;margin-top:4px}
+
+/* statistics */
+body[data-page=stats] .sandChart{background:rgba(12,40,90,.55)!important;border-color:rgba(110,220,255,.7)!important}
+body[data-page=stats] .sandKpi{background:rgba(236,40,150,.38)!important;border:1.5px solid #ff6ebebf!important;color:#fff!important}
+body[data-page=stats] .sandKpi:nth-child(2){background:rgba(30,200,110,.38)!important;border-color:#50e696bf!important}
+body[data-page=stats] .sandKpi:nth-child(3){background:rgba(255,140,40,.42)!important;border-color:#ffaa5acc!important}
+body[data-page=stats] .sandPeriod{background:rgba(255,255,255,.14)!important;border-color:#fff5!important}
+body[data-page=stats] main .sandPeriod button{background:rgba(236,40,150,.72)!important;border:0!important;color:#fff!important}
+body[data-page=stats] main .sandPeriod button:nth-child(2){background:rgba(30,180,100,.72)!important}
+body[data-page=stats] main .sandPeriod button:nth-child(3){background:rgba(240,130,30,.72)!important}
+body[data-page=stats] main .sandPeriod button[aria-pressed=true]{background:#ffd23f!important;color:#06283d!important}
+main .sandIcon,main .sandKpi .sandIcon{color:#fff}
+.statsSvg .axisLabel{fill:#fff!important}.statsSvg rect{fill:#ffd23f!important}.statsSvg line{stroke:#ffffff44!important}
+
+/* bottom menu */
+.sandNav{background:#141338!important;border-color:#fff2!important}
+.sandNav button,.sandNav button:hover{border:0!important;background:transparent!important;color:#b9b8e0!important}
+.sandNav button[aria-current=page]{color:#fff!important;background:rgba(255,255,255,.14)!important}
+.sandNav .sandIcon{color:inherit!important}
+
+/* help boxes below the page */
+body section:has(>details),#supportTools section,#supportTools details{background:rgba(10,25,70,.6)!important;border-color:rgba(150,200,255,.25)!important;color:#fff!important;box-shadow:none!important}
+#supportTools details{border:0!important;background:transparent!important}
+body section>details summary,#supportTools summary,#supportTools p{color:#fff!important;background:transparent!important;border:0!important}
+body section>details button,#supportTools button{background:rgba(120,80,220,.72)!important;border:1.5px solid #7850dc!important;color:#fff!important}
+main .sandExactHome .sandIcon,main .sandKpi .sandIcon,body[data-page=stats] main .sandKpi .sandIcon{color:#fff!important}
+main .sandExactHome .sandExactPrimary .sandIcon{color:#06283d!important}
